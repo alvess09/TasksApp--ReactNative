@@ -1,6 +1,7 @@
 import { Text, View, StyleSheet, TextInput, TouchableOpacity, FlatList } from 'react-native';
 import{ useState } from 'react';
 import Header from "./src/components/header";
+import ItemList from './src/components/item-list';
 //import Form from './src/components/form';
 
 
@@ -12,7 +13,7 @@ export default function App() {
   const [task, setTask] = useState("");
 
   //Guardar o estado da lista de tarefas
-  const [tasks, setTasks] = useState([]);
+  const [tasks, setTasks] = useState<string[]>([]);
 
   //Guarda o estado do index para edição de tarefas
   const [indexSelecionado, setIndexSelecionado] = useState(-1);
@@ -68,35 +69,17 @@ export default function App() {
      <View style={styles.containerCards}>
       <FlatList 
         data={tasks}
-        renderItem={({item, index}) => (
-
-            <View style={styles.card}>
-                <Text style={styles.text}>{item}</Text>
-              
-              <View style={styles.contentButton}>
-                <TouchableOpacity 
-                style={styles.borderButton}
-                onPress={()=>
-                {
-                  setTask(item);
-                  setIndexSelecionado(index);
-                }
-                  
-                } >
-                  <Text style={styles.textButtonOptions}>Edit</Text>
-                </TouchableOpacity>
-
-                <TouchableOpacity 
-                style={styles.borderButton}
-                onPress={ () => removeTask(index)}>
-                  <Text style={styles.textButtonOptions}>Delete</Text>
-                </TouchableOpacity>
-
-              </View>
-              
-            </View>
-
-        )}
+        renderItem={({item, index}) => 
+          <ItemList 
+            item={item}
+            name="Teste"
+            idade={20}
+            setTask={setTask}
+            setIndexSelecionado={setIndexSelecionado}
+            index={index}
+            removeTask={removeTask}
+          />    
+        }
       />  
     
 
@@ -154,33 +137,6 @@ const styles = StyleSheet.create({
   },
   containerCards:{
     padding: 20,
-  },
-  card: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    borderBottomWidth:1,
-    borderBottomColor:"#6100AD",
-    borderColor:"#ddd",
-    paddingBottom:10,
-    alignItems:"center",
-    marginBottom: 5,
-
-  },
-  contentButton: {
-    flexDirection: "row",
-    
-  },
-  borderButton: {
-    borderWidth: 1,
-    borderColor: "#6100AD",
-    marginHorizontal: 5,
-    paddingHorizontal:10,
-    paddingVertical:3,
-  },
-  textButtonOptions:{
-    color: "#6100AD",
-    fontSize:18,
-    
   },
   textTotal:{  
     textAlign:"right",
